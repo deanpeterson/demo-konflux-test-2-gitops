@@ -1,0 +1,16 @@
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: demo-konflux-test-2
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac
+spec:
+  application: demo-konflux-test-2
+  componentName: demo-konflux-test-2
+  containerImage: "quay-quay-quay-test.apps.salamander.aimlworkbench.com/rhdh/demo-konflux-test-2"
+  source:
+    git:
+      revision: main
+      url: https://github.com/deanpeterson/demo-konflux-test-2
+      dockerfileUrl: src/main/docker/Dockerfile.jvm.staged
+      context: ./
